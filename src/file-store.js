@@ -21,3 +21,9 @@ export async function readTasks() {
         throw error;
     }    
 }
+
+export async function writeTasks(tasks) {
+    const data = JSON.stringify(tasks, null, 2);
+    await fs.mkdir('data', { recursive: true });
+    await fs.writeFile('data/tasks.json', data, 'utf8');
+}

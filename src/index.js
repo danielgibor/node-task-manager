@@ -3,7 +3,8 @@
  */
 
 import process from 'node:process'
-import { readTasks } from './file-store.js';
+import { readTasks, writeTasks } from './file-store.js';
+
 
 const command = process.argv[2];
 const value = process.argv[3];
