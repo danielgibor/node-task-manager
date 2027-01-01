@@ -2,10 +2,17 @@
  * The file is responsible for working with the file system.
  */
 import fs from 'node:fs/promises'
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const TASKS_FILE = path.join(__dirname, '..', 'data', 'tasks.json');
+
 
 export async function readTasks() {
     try {
-        const data = await fs.readFile('data/tasks.json', 'utf8');
+        const data = await fs.readFile(TASKS_FILE, 'utf8');
         const tasks = JSON.parse(data);
         if (!Array.isArray(tasks)){
             throw new Error('Tasks must be an array.');
@@ -25,6 +32,8 @@ export async function readTasks() {
 
 export async function writeTasks(tasks) {
     const data = JSON.stringify(tasks, null, 2);
-    await fs.mkdir('data', { recursive: true });
-    await fs.writeFile('data/tasks.json', data, 'utf8');
+
+    const directory = path.dirname(TASKS_FILE);
+    await fs.mkdir(directory, { recursive: true });
+    await fs.writeFile(TASKS_FILE, data, 'utf8');
 }
