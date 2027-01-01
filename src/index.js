@@ -43,13 +43,18 @@ async function main() {
                 }
                 await searchTasks(value);
                 break;
+            case 'clear':
+                await clearTasks();
+                console.log('All tasks cleared successfully');
+                break;
             case undefined:
                 console.log(`Usage:
 node src/index.js add "Task title"
 node src/index.js list
 node src/index.js complete <id>
 node src/index.js delete <id>
-node src/index.js search <query>`);
+node src/index.js search <query>
+node src/index.js clear`);
                 break;
             default:
                 console.error('Unknown command');
