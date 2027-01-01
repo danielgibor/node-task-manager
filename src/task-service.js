@@ -18,3 +18,16 @@ export async function addTask(title) {
     tasks.push(newTask);
     await saveAllTasks(tasks);
 }
+
+export async function listTasks() {
+    const tasks = await getAllTasks();
+    if (tasks.length===0){
+        console.log('No tasks to show');
+        return;
+    }
+    tasks.forEach((task) => {
+        const status = task.completed ? '[X]' : '[]';
+        console.log(`${task.id}. ${status} ${task.title}`);
+    });
+}
+
