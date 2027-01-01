@@ -13,6 +13,7 @@ export async function readTasks() {
         return tasks;
     } catch (error){
         if(error.code==='ENOENT'){
+            await writeTasks([]);
             return [];
         }
         if (error instanceof SyntaxError){
