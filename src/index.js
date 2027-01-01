@@ -37,10 +37,10 @@ async function main() {
                 break;
             case undefined:
                 console.log(`Usage:
-                    node src/index.js add "Task title"
-                    node src/index.js list
-                    node src/index.js complete <id>
-                    node src/index.js delete <id>`);
+node src/index.js add "Task title"
+node src/index.js list
+node src/index.js complete <id>
+node src/index.js delete <id>`);
                 break;
             default:
                 console.error('Unknown command');
