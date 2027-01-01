@@ -31,3 +31,17 @@ export async function listTasks() {
     });
 }
 
+
+export async function completeTask(id) {
+    const taskId = Number(id);
+    if (!Number.isInteger(taskId) || taskId<=0){
+        throw new Error('Invalid task ID');
+    }
+    const tasks =  await getAllTasks();
+    const task = tasks.find(task => task.id === id);
+    if (!task){
+        throw  new Error(`No task with ${id} id`);
+    }
+    task.completed=true;
+    await saveAllTasks(tasks);
+}
