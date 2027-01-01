@@ -1,25 +1,57 @@
 /**
  * The file is responsible for communicating with the user.
  */
-
-import process from 'node:process'
-import { readTasks, writeTasks } from './file-store.js';
-
-
-const command = process.argv[2];
-const value = process.argv[3];
+// Import Node.js process module and task service functions
+import process from 'node:process';
+import { addTask, listTasks, completeTask, deleteTask } from './task-service.js';
 
 async function main() {
-    if(command==='add'){
-        if (!value || !value.trim()){
-            console.log('Invalid value');
-            return;
+    const command = process.argv[2];
+    const value = process.argv[3];
+    try {
+        switch (command) {
+            case 'add':
+                await addTask(value);
+                console.log('Task added successfully');
+                break;
+            case 'list':
+                await listTasks();
+                break;
+            case 'complete':
+                if (!value) {
+                    console.error('Error: Missing task ID.');
+                    process.exitCode = 1;
+                    return;
+                }
+                await completeTask(value);
+                console.log('Task completed successfully');
+                break;
+            case 'delete':
+                if (!value) {
+                    console.error('Error: Missing task ID.');
+                    process.exitCode = 1;
+                    return;
+                }
+                await deleteTask(value);
+                console.log('Task deleted successfully');
+                break;
+            case undefined:
+                console.log(`Usage:
+                    node src/index.js add "Task title"
+                    node src/index.js list
+                    node src/index.js complete <id>
+                    node src/index.js delete <id>`);
+                break;
+            default:
+                console.error('Unknown command');
+                process.exitCode = 1;
+                break;
         }
-        console.log('Command: ', command);
-        console.log('Value: ', value);
-    } else if (command==='list') {
-        console.log('Command: ', command);
-    } else {
-        console.log('Unknown command');
+    } catch (error) {
+        console.error('Error:', error.message);
+        process.exitCode = 1;
     }
 }
+
+
+main();
