@@ -38,10 +38,24 @@ export async function completeTask(id) {
         throw new Error('Invalid task ID');
     }
     const tasks =  await getAllTasks();
-    const task = tasks.find(task => task.id === id);
+    const task = tasks.find(task => task.id === taskId);
     if (!task){
         throw  new Error(`No task with ${id} id`);
     }
     task.completed=true;
     await saveAllTasks(tasks);
+}
+
+export async function deleteTask(id) {
+    const taskId = Number(id);
+    if (!Number.isInteger(taskId) || taskId<=0){
+        throw new Error('Wrong task id');
+    }
+    const tasks = await getAllTasks();
+    const task = tasks.find(task => task.id === taskId);
+    if (!task){
+        throw new Error('No task found');
+    }
+    const filteredTasks = tasks.filter(task => task.id !== taskId);
+    await saveAllTasks(filteredTasks);
 }
