@@ -79,3 +79,7 @@ export async function searchTasks(query) {
     }
     printTasks(results);
 }
+
+export async function clearTasks() {
+    await saveAllTasks([]);
+}
