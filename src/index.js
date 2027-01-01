@@ -3,7 +3,7 @@
  */
 // Import Node.js process module and task service functions
 import process from 'node:process';
-import { addTask, listTasks, completeTask, deleteTask } from './task-service.js';
+import { addTask, listTasks, completeTask, deleteTask, searchTasks } from './task-service.js';
 
 async function main() {
     const command = process.argv[2];
@@ -35,12 +35,21 @@ async function main() {
                 await deleteTask(value);
                 console.log('Task deleted successfully');
                 break;
+            case 'search':
+                if (!value) {
+                    console.error('Error: Missing search query.');
+                    process.exitCode = 1;
+                    return;
+                }
+                await searchTasks(value);
+                break;
             case undefined:
                 console.log(`Usage:
 node src/index.js add "Task title"
 node src/index.js list
 node src/index.js complete <id>
-node src/index.js delete <id>`);
+node src/index.js delete <id>
+node src/index.js search <query>`);
                 break;
             default:
                 console.error('Unknown command');
@@ -55,3 +64,4 @@ node src/index.js delete <id>`);
 
 
 main();
+

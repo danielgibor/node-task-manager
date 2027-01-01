@@ -32,7 +32,6 @@ export async function readTasks() {
 
 export async function writeTasks(tasks) {
     const data = JSON.stringify(tasks, null, 2);
-
     const directory = path.dirname(TASKS_FILE);
     await fs.mkdir(directory, { recursive: true });
     await fs.writeFile(TASKS_FILE, data, 'utf8');
